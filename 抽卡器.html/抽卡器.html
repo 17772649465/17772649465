@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>明日方舟随机干员抽取器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #f5f5f5;
+            text-align: center;
+            padding-top: 60px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+        #drawBtn {
+            padding: 12px 24px;
+            font-size: 16px;
+            background: #4e8cff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+        #drawBtn:hover {
+            background: #3b7bff;
+        }
+        #result {
+            font-size: 18px;
+            color: #333;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>明日方舟随机干员抽取</h2>
+        <button id="drawBtn">随机抽取干员</button>
+        <div id="result">等待抽取...</div>
+    </div>
+
+    <script>
+        // 干员库（和你原来的一样）
+        const agentList = [
+            { name: "阿米娅", star: 5, prof: "术士" },
+            { name: "能天使", star: 6, prof: "狙击" },
+            { name: "银灰", star: 6, prof: "近卫" },
+            { name: "赫默", star: 5, prof: "医疗" },
+            { name: "红豆", star: 4, prof: "先锋" }
+        ];
+
+        // 抽取按钮
+        const drawBtn = document.getElementById("drawBtn");
+        const result = document.getElementById("result");
+
+        drawBtn.addEventListener("click", function () {
+            // 只抽 5、6 星
+            const candidates = agentList.filter(a => a.star >= 5);
+            // 随机选一个
+            const randomIndex = Math.floor(Math.random() * candidates.length);
+            const agent = candidates[randomIndex];
+            // 显示结果
+            result.textContent = `抽到：${agent.name} | ${agent.star}星 | ${agent.prof}`;
+        });
+    </script>
+</body>
+</html>
